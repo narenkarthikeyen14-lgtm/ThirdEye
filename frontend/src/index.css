@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    background-color: var(--te-bg-primary);
+    color: var(--te-text-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+/* Faint technical grid backdrop */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(110, 150, 180, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(110, 150, 180, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Slow horizontal scan of ONLY the forensic eye iris and pupil */
+@keyframes forensicIrisScan {
+  0%,
+  12% {
+    transform: translateX(0px);
+  }
+  30%,
+  42% {
+    transform: translateX(-8px);
+  }
+  60%,
+  72% {
+    transform: translateX(8px);
+  }
+  88%,
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.animate-forensic-iris {
+  animation: forensicIrisScan 7.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Subtle slow vertical code stream drift in background */
+@keyframes codeStreamDrift {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-code-stream {
+  animation: codeStreamDrift 34s linear infinite;
+  will-change: transform;
+}
+
+/* Subtle horizontal scanner line across background */
+@keyframes cyberSweepY {
+  0% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+.animate-cyber-sweep {
+  animation: cyberSweepY 14s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-forensic-iris,
+  .animate-code-stream,
+  .animate-cyber-sweep {
+    animation: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .te-print-cover-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .te-print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

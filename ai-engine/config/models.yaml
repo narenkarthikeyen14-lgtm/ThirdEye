@@ -1,0 +1,17 @@
+# ThirdEye AI Engine Model Registry Manifest
+# Every model artifact is verified by SHA-256 before loading.
+
+models:
+  - name: rtdetr_r18vd
+    version: "1.0.0"
+    file_path: rtdetr_r18vd.onnx
+    expected_sha256: "11843b02455cc24009aed24d4c40db721b1093be5ccd6bbe7b9c441abb1d0558"
+    runtime: onnx
+    task: IMAGE_OBJECT_DETECTION
+    input_width: 640
+    input_height: 640
+    output_metadata:
+      source_checkpoint: "PekingU/rtdetr_r18vd"
+      onnx_source: "onnx-community/rtdetr_r18vd (onnx/model.onnx)"
+      license: "Apache-2.0"
+      dataset: "COCO-2017 (80 classes)"
