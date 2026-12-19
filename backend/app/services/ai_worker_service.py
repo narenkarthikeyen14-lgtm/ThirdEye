@@ -37,7 +37,12 @@ from app.services.evidence_service import (
 logger = logging.getLogger(__name__)
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
-_DEFAULT_AI_PYTHON = _REPO_ROOT / "ai-engine" / ".venv" / "Scripts" / "python.exe"
+_DEFAULT_AI_PYTHON = (
+    _REPO_ROOT
+    / "ai-engine"
+    / ".venv"
+    / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+)
 _DEFAULT_AI_SRC = _REPO_ROOT / "ai-engine" / "src"
 
 PipelineRunner = Callable[[dict[str, Any]], dict[str, Any]]
